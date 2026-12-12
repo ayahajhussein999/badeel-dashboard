@@ -1,13 +1,14 @@
 import { useDesignerOrders } from "../../hooks/use-dashboard";
+import { useNavigate } from "react-router-dom";
 
 const statusNames = {
-  PENDING: "بانتظار المراجعة",
-  UNDER_REVIEW: "قيد المراجعة",
-  IN_PROGRESS: "قيد التنفيذ",
+  DRAFT: "مسودة",
+  IN_REVIEW: "قيد المراجعة",
+  NEEDS_INFO: "بحاجة لمعلومات",
+  WARRANTY: "ضمان",
   APPROVED: "مقبول",
   REJECTED: "مرفوض",
   COMPLETED: "مكتمل",
-  NEED_INFO: "بحاجة لمعلومات",
 };
 
 function formatDate(value) {
@@ -21,6 +22,8 @@ function formatDate(value) {
 }
 
 export default function DesignerOrdersPage() {
+  const navigate = useNavigate();
+
   const {
     data,
     isLoading,
@@ -71,6 +74,7 @@ export default function DesignerOrdersPage() {
                 error?.message ||
                 "تعذر تحميل الطلبات."}
             </p>
+
             <button
               className="button button-primary"
               onClick={() => refetch()}
@@ -93,48 +97,60 @@ export default function DesignerOrdersPage() {
                   <th>العميل</th>
                   <th>الحالة</th>
                   <th>تاريخ الطلب</th>
+                  <th>التفاصيل</th>
                 </tr>
               </thead>
 
               <tbody>
-                {orders.map((order, index) => (
-                  <tr key={order.id || order._id || index}>
-                    <td>
-                      <strong>
-                        {order.id || order._id || "—"}
-                      </strong>
-                    </td>
+                {orders.map((order, index) => {
+                  const orderId = order.id || order._id;
+                  const status = order.orderStatus || order.status;
 
-                    <td>
-                      {order.partName ||
-                        order.productName ||
-                        order.name ||
-                        order.title ||
-                        "—"}
-                    </td>
+                  return (
+                    <tr key={orderId || index}>
+                      <td>
+                        <strong>{orderId || "—"}</strong>
+                      </td>
 
-                    <td>
-                      {order.customerName ||
-                        order.user?.name ||
-                        order.customer?.name ||
-                        "—"}
-                    </td>
+                      <td>
+                        {order.partName ||
+                          order.productName ||
+                          order.name ||
+                          order.title ||
+                          "—"}
+                      </td>
 
-                    <td>
-                      <span className="badge">
-                        {statusNames[order.status] ||
-                          order.status ||
-                          "غير محدد"}
-                      </span>
-                    </td>
+                      <td>
+                        {order.customerName ||
+                          order.user?.name ||
+                          order.customer?.name ||
+                          "—"}
+                      </td>
 
-                    <td>
-                      {formatDate(
-                        order.createdAt || order.created_at
-                      )}
-                    </td>
-                  </tr>
-                ))}
+                      <td>
+                        <span className="badge">
+                          {statusNames[status] || status || "غير محدد"}
+                        </span>
+                      </td>
+
+                      <td>
+                        {formatDate(
+                          order.createdAt || order.created_at
+                        )}
+                      </td><td>
+                        <button
+                          className="button button-secondary"
+                          disabled={!orderId}
+                          onClick={() =>
+                            navigate(`/designer/orders/${orderId}`)
+                          }
+                        >
+                          عرض التفاصيل
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

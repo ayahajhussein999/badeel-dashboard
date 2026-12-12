@@ -6,9 +6,7 @@ function Sidebar() {
   const navigate = useNavigate();
 
   const getLinkClass = ({ isActive }) =>
-    isActive
-      ? "sidebar-link sidebar-link-active"
-      : "sidebar-link";
+    isActive ? "sidebar-link sidebar-link-active" : "sidebar-link";
 
   const roleNames = {
     ADMIN: "مدير النظام",
@@ -36,11 +34,14 @@ function Sidebar() {
       <nav className="sidebar-nav">
         {user?.role === "ADMIN" && (
           <>
-           
-
             <NavLink to="/users" className={getLinkClass}>
               <span className="sidebar-icon">U</span>
               إدارة المستخدمين
+            </NavLink>
+
+            <NavLink to="/admin/library" className={getLinkClass}>
+              <span className="sidebar-icon">L</span>
+              مكتبة القطع
             </NavLink>
           </>
         )}

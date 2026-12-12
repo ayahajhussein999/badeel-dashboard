@@ -197,7 +197,7 @@ img {
   background: rgba(255, 255, 255, 0.1);
 }
 
-/* Topbar */
+
 
 .topbar h1 {
   margin: 4px 0 0;
@@ -245,7 +245,7 @@ img {
   font-size: 11px;
 }
 
-/* Page Header */
+
 
 .page-header {
   margin-bottom: 24px;
@@ -269,7 +269,7 @@ img {
   font-size: 14px;
 }
 
-/* Panels */
+
 
 .panel {
   padding: 22px;
@@ -294,7 +294,7 @@ img {
   font-size: 19px;
 }
 
-/* Badges */
+
 
 .count-pill,
 .badge {
@@ -318,7 +318,7 @@ img {
   padding: 6px 10px;
 }
 
-/* Buttons */
+
 
 .button {
   border: 0;
@@ -377,7 +377,7 @@ img {
   font-size: 11px;
 }
 
-/* Forms */
+
 
 .crud-form {
   display: grid;
@@ -430,7 +430,7 @@ img {
   gap: 12px;
 }
 
-/* Tables */
+
 
 .table-wrap {
   width: 100%;
@@ -541,7 +541,7 @@ td {
   font-size: 12px;
 }
 
-/* Dashboard Responsive */
+
 
 @media (max-width: 760px) {
   body {
@@ -566,10 +566,13 @@ td {
     margin-top: 18px;
     display: flex;
     overflow-x: auto;
+        font-size: 20px;
+    padding:"14px 14px"
   }
 
   .sidebar-link {
     white-space: nowrap;
+
   }
 
   .sidebar-footer {
@@ -605,7 +608,7 @@ td {
   }
 }
 
-/* BADEEL LOGIN PAGE */
+
 
 .login-page {
   min-height: 100vh;
@@ -822,7 +825,75 @@ td {
   letter-spacing: 2px;
 }
 
-/* Login Responsive */
+.panel table {
+  font-size: 18px;
+}
+
+.panel th {
+  font-size: 19px;
+  font-weight: 800;
+  padding: 18px 16px;
+}
+
+.panel td {
+  font-size: 18px;
+  font-weight: 600;
+  padding: 18px 16px;
+}
+
+.panel td strong {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.panel .badge {
+  font-size: 17px;
+  font-weight: 700;
+  padding: 9px 14px;
+}
+
+.page-header h2 {
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.page-description {
+  font-size: 17px;
+}
+
+.panel-heading h3 {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.count-pill {
+  font-size: 17px;
+}
+
+.panel button,
+.page-header button {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.empty-state {
+  font-size: 18px;
+}
+
+.empty-state h3 {
+  font-size: 23px;
+}
+.page-header .button-primary {
+  background: #F57C00;
+  border-color: #F57C00;
+  color: #FFFFFF;
+}
+
+.page-header .button-primary:hover {
+  background: #E66F00;
+  border-color: #E66F00;
+}
+
 
 @media (max-width: 480px) {
   .login-page {
@@ -841,3 +912,258 @@ td {
     font-size: 24px;
   }
 }
+.library-page {
+          direction: rtl;
+          background: #fff;
+          min-height: 100%;
+          color: #0B2D4B;
+          font-family: inherit;
+        }
+
+        .library-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 20px;
+          flex-wrap: wrap;
+          margin-bottom: 28px;
+          padding: 8px 0 22px;
+          border-bottom: 1px solid #E8ECF1;
+        }
+
+        .library-title {
+          margin: 0;
+          color: #0B2D4B;
+          font-size: 28px;
+          font-weight: 800;
+          line-height: 1.5;
+        }
+
+        .library-subtitle {
+          margin: 5px 0 0;
+          color: #687985;
+          font-size: 15px;
+        }.library-add-button {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 9px;
+          border: 0;
+          border-radius: 10px;
+          padding: 12px 21px;
+          background: #F57C00;
+          color: #fff;
+          font-family: inherit;
+          font-size: 15px;
+          font-weight: 700;
+          cursor: pointer;
+          box-shadow: 0 4px 12px rgba(245,124,0,.18);
+          transition: .2s ease;
+        }
+
+        .library-add-button:hover {
+          background: #E66F00;
+          transform: translateY(-2px);
+          box-shadow: 0 6px 16px rgba(245,124,0,.25);
+        }
+
+        .library-panel {
+          background: #fff;
+          border: 1px solid #E5EAF0;
+          border-radius: 14px;
+          overflow: hidden;
+          box-shadow: 0 3px 14px rgba(11,45,75,.045);
+        }
+
+        .library-panel-heading {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 20px 23px;
+          border-bottom: 1px solid #E8ECF1;
+        }
+
+        .library-panel-heading h2 {
+          margin: 0;
+          color: #0B2D4B;
+          font-size: 19px;
+          font-weight: 800;
+        }
+
+        .library-count {
+          background: #EAF5F9;
+          color: #0087B5;
+          border-radius: 20px;
+          padding: 6px 13px;
+          font-size: 13px;
+          font-weight: 700;
+        }
+
+        .library-table-wrap {
+          width: 100%;
+          overflow-x: auto;
+        }
+
+        .library-table {
+          width: 100%;
+          min-width: 850px;
+          border-collapse: collapse;
+          text-align: right;
+        }
+
+        .library-table thead {
+          background: #F7F9FB;
+        }
+
+        .library-table th {
+          padding: 16px 15px;
+          color: #526777;
+          font-size: 15px;
+          font-weight: 800;
+          white-space: nowrap;
+          border-bottom: 1px solid #E5EAF0;
+        }
+
+        .library-table td {
+          padding: 14px 15px;
+          color: #344D60;
+          font-size: 16px;
+          border-bottom: 1px solid #EDF0F3;
+          vertical-align: middle;
+        }
+
+        .library-table tbody tr {
+          transition: background .15s ease;
+        }
+
+        .library-table tbody tr:hover {
+          background: #FAFCFD;
+        }
+
+        .library-table tbody tr:last-child td {
+          border-bottom: 0;
+        }
+
+        .library-image {
+          width: 76px;
+          height: 66px;
+          object-fit: contain;
+          padding: 4px;
+          border: 1px solid #E5EAF0;
+          border-radius: 9px;
+          background: #F7F9FB;
+          display: block;
+        }
+
+        .library-image-placeholder {
+          width: 76px;
+          height: 66px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #8A9AA6;
+          background: #F4F6F9;
+          border: 1px solid #E5EAF0;
+          border-radius: 9px;
+        }
+
+        .library-part-name {
+          color: #0B2D4B;
+          font-weight: 800;
+        }
+
+        .library-status {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          border-radius: 20px;
+          padding: 6px 11px;
+          font-size: 12px;
+          font-weight: 700;
+          white-space: nowrap;
+        }
+
+        .library-status.available {
+          background: #E8F6F0;
+          color: #14835F;
+        }
+
+        .library-status.unavailable {
+          background: #FCEDEF;
+          color: #D63A4F;
+        }
+
+        .library-actions {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .library-action {
+          width: 36px;
+          height: 36px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 8px;
+          cursor: pointer;
+          transition: .2s ease;
+        }.library-edit {
+          color: #0087B5;
+          background: #EDF7FA;
+          border: 1px solid #D5EAF1;
+        }
+
+        .library-edit:hover {
+          background: #DCEFF5;
+        }
+
+        .library-delete {
+          color: #D63A4F;
+          background: #FFF2F3;
+          border: 1px solid #F5D9DD;
+        }
+
+        .library-delete:hover {
+          background: #FCE3E6;
+        }
+
+        .library-empty {
+          padding: 55px 20px;
+          text-align: center;
+          color: #687985;
+        }
+
+        .library-empty svg {
+          color: #9AABB7;
+          margin-bottom: 10px;
+        }
+
+        .library-empty p {
+          margin: 0;
+          font-size: 15px;
+        }
+
+        .library-toast {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  top: auto;
+  transform: none;
+  z-index: 9999;
+  min-width: 380px;
+  max-width: 90%;
+  padding: 22px 30px;
+  border-radius: 14px;
+  font-size: 19px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+}
+
+        @media (max-width: 600px) {
+          .library-title { font-size: 23px; }
+          .library-header { align-items: flex-start; }
+          .library-add-button { width: 100%; }
+        }

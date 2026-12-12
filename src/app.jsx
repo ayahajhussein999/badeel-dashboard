@@ -4,12 +4,16 @@ import {
   Route,
   Routes,
 } from "react-router-dom";
-import OperatorOrdersPage from "./pages/operator-orders-page";
+
+import OperatorOrdersPage from "./pages/operator/operator-orders-page";
 import { useAuth } from "./context/auth-context";
 import DesignerOrdersPage from "./pages/designer/designer-orders-page";
+import DesignerOrderDetailsPage from "./pages/designer/designer-order-details-page";
 import DashboardLayout from "./layouts/dashboard-layout";
 import LoginPage from "./pages/auth/login-page";
 import UsersPage from "./pages/users/users-page";
+import OperatorOrderDetailsPage from "./pages/operator/operator-order-details-page";
+import AdminLibraryPage from "./pages/admin/admin-library-page";
 
 function getHomePath(role) {
   switch (role) {
@@ -32,22 +36,10 @@ function ProtectedRoute({ allowedRoles }) {
   }
 
   if (allowedRoles && !allowedRoles.includes(user?.role)) {
-    return (
-      <Navigate to={getHomePath(user?.role)} replace />
-    );
+    return <Navigate to={getHomePath(user?.role)} replace />;
   }
 
   return <Outlet />;
-}
-
-function RolePlaceholder({ title, description }) {
-  return (
-    <div>
-      <h1>{title}</h1>
-      <p>{description}</p>
-      <p>سيتم تجهيز هذه الصفحة وربطها بالـ API في الخطوة التالية.</p>
-    </div>
-  );
 }
 
 function App() {
@@ -74,20 +66,18 @@ function App() {
         <Route element={<DashboardLayout />}>
           <Route
             path="/"
-            element={
-              <Navigate
-                to={getHomePath(user?.role)}
-                replace
-              />
-            }
+            element={<Navigate to={getHomePath(user?.role)} replace />}
           />
 
-          {/* ADMIN */}
           <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
             <Route path="/users" element={<UsersPage />} />
+            <Route
+  path="/admin/library"
+  element={<AdminLibraryPage />}
+/>
           </Route>
 
-          {/* DESIGNER */}
+         
           <Route
             element={
               <ProtectedRoute allowedRoles={["ADMIN", "DESIGNER"]} />
@@ -95,24 +85,30 @@ function App() {
           >
             <Route
               path="/designer/orders"
-              element={
-                <DesignerOrdersPage/>
-              }
+              element={<DesignerOrdersPage />}
+            />
+
+            <Route
+              path="/designer/orders/:id"
+              element={<DesignerOrderDetailsPage />}
             />
           </Route>
 
-          {/* OPERATOR */}
-          <Route
-            element={
-              <ProtectedRoute allowedRoles={["ADMIN", "OPERATOR"]} />
-            }
-          >
-            <Route
-  path="/operator/orders"
-  element={<OperatorOrdersPage />}
-/>
-          </Route>
-          
+<Route
+  element={
+    <ProtectedRoute allowedRoles={["ADMIN", "OPERATOR"]} />
+  }
+>
+  <Route
+    path="/operator/orders"
+    element={<OperatorOrdersPage />}
+  />
+
+  <Route
+    path="/operator/orders/:id"
+    element={<OperatorOrderDetailsPage />}
+  />
+</Route>
         </Route>
       </Route>
 

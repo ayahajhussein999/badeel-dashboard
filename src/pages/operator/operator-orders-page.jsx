@@ -1,14 +1,26 @@
-import { useOperatorOrders } from "../hooks/use-dashboard";
+import { useNavigate } from "react-router-dom";
+import { useOperatorOrders } from "../../hooks/use-dashboard";
 
 const statusNames = {
-  PENDING: "بانتظار التنفيذ",
-  IN_PROGRESS: "قيد الطباعة",
-  COMPLETED: "مكتمل",
+  APPROVED: "بانتظار الطباعة",
+  PRINTING: "قيد الطباعة",
+  READY_TO_SHIP: "جاهز للشحن",
   SHIPPED: "تم الشحن",
-  DELIVERED: "تم التسليم",
 };
 
+function formatDate(value) {
+  if (!value) return "—";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "—";
+
+  return date.toLocaleDateString("ar");
+}
+
 export default function OperatorOrdersPage() {
+  const navigate = useNavigate();
+
   const {
     data,
     isLoading,
@@ -20,7 +32,7 @@ export default function OperatorOrdersPage() {
 
   const orders = Array.isArray(data)
     ? data
-    : data?.orders || data?.data?.orders  || data?.data || [];
+    : data?.orders || data?.data?.orders || data?.data || [];
 
   return (
     <>
@@ -57,7 +69,11 @@ export default function OperatorOrdersPage() {
                 error?.message ||
                 "تعذر تحميل الطلبات."}
             </p>
-            <button className="button button-primary" onClick={() => refetch()}>
+
+            <button
+              className="button button-primary"
+              onClick={() => refetch()}
+            >
               إعادة المحاولة
             </button>
           </div>
@@ -75,31 +91,51 @@ export default function OperatorOrdersPage() {
                   <th>اسم القطعة</th>
                   <th>الحالة</th>
                   <th>تاريخ الطلب</th>
+                  <th>الإجراءات</th>
                 </tr>
               </thead>
+
               <tbody>
-                {orders.map((order, index) => (
-                  <tr key={order.id || order._id || index}>
-                    <td>{order.id || order._id || "—"}</td>
-                    <td>
-                      {order.partName ||
-                        order.productName ||
-                        order.name ||
-                        order.title ||
-                        "—"}
-                    </td>
-                    <td>
-                      <span className="badge">
-                        {statusNames[order.status] || order.status || "—"}
-                      </span>
-                    </td>
-                    <td>
-                      {order.createdAt
-                        ? new Date(order.createdAt).toLocaleDateString("ar")
-                        : "—"}
-                    </td>
-                  </tr>
-                ))}
+                {orders.map((order, index) => {
+                  const orderId = order.id || order._id;
+                  const status = order.orderStatus || order.status;
+
+                  return (
+                    <tr key={orderId || index} className="font" >
+                      <td>{orderId || "—"}</td>
+
+                      <td>
+                        {order.partName ||
+                          order.productName ||
+                          order.name ||
+                          order.title ||
+                          "—"}
+                      </td>
+
+                      <td>
+                        <span className="badge">
+                          {statusNames[status] || status || "—"}
+                        </span>
+                      </td>
+
+                      <td>
+                        {formatDate(order.createdAt || order.created_at)}
+                      </td>
+
+                      <td>
+                        <button
+                          className="button button-primary"
+                          onClick={() =>
+                            navigate(`/operator/orders/${orderId}`)
+                          }
+                          disabled={!orderId}
+                        >
+                          التفاصيل
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

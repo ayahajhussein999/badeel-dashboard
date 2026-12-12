@@ -42,7 +42,7 @@ function LoginPage() {
       <form className="login-card" onSubmit={handleSubmit}>
        
         
-  <img src="/src/assets/logo.png" alt="BADEEL Logo" />
+  <img src={logo} alt="BADEEL Logo" />
 
 
           
