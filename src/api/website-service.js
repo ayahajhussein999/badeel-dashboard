@@ -11,6 +11,25 @@ const WebsiteService = {
     const { data } = await axiosInstance.get("/auth/me");
     return data;
   },
+  uploadDesignerOrderDesign: async (id, file) => {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const response = await axiosInstance.post(
+    `/designer/orders/${id}/design`,
+    formData
+  );
+
+  return response.data;
+},
+
+refundWarranty: async (id) => {
+  const response = await axiosInstance.patch(
+    `/designer/orders/${id}/warranty/refund`
+  );
+
+  return response.data;
+},
 
   refreshToken: async (refreshToken) => {
     const { data } = await axiosInstance.post("/auth/refresh", {
@@ -36,16 +55,21 @@ const WebsiteService = {
   },
 
  
-  getDesignerOrders: async () => {
-  const { data } = await axiosInstance.get("/designer/orders");
-  console.log("Designer Orders API:", data);
-  return data;
+  getDesignerOrders: async (status) => {
+  const response = await axiosInstance.get("/designer/orders", {
+    params: { status },
+  });
+
+  return response.data;
 },
  
-  getOperatorOrders: async () => {
-    const { data } = await axiosInstance.get("/operator/orders");
-    return data;
-  },
+  getOperatorOrders: async (status) => {
+  const { data } = await axiosInstance.get("/operator/orders", {
+    params: status ? { status } : {},
+  });
+
+  return data;
+},
   getDesignerOrderById: async (id) => {
   const { data } = await axiosInstance.get(`/designer/orders/${id}`);
   console.log("Designer Order Details:", data);
@@ -59,12 +83,13 @@ requestOrderInfo: async (id, message) => {
 
   return data;
 },
-rejectDesignerOrder: async (id) => {
-  const { data } = await axiosInstance.patch(
-    `/designer/orders/${id}/reject`
+rejectDesignerOrder: async (id, reason) => {
+  const response = await AxiosInstance.patch(
+    `/designer/orders/${id}/reject`,
+    { reason }
   );
 
-  return data;
+  return response.data;
 },
 startOperatorPrint: async (id, printerName) => {
   const { data } = await axiosInstance.post(

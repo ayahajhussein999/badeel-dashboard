@@ -32,10 +32,10 @@ export function useUsers() {
 }
 
 
-export function useDesignerOrders() {
+export function useDesignerOrders(status) {
   return useQuery({
-    queryKey: ["designer-orders"],
-    queryFn: WebsiteService.getDesignerOrders,
+    queryKey: ["designer-orders", status],
+    queryFn: () => WebsiteService.getDesignerOrders(status),
   });
 }
 export function useDesignerOrderDetails(id) {
@@ -46,10 +46,10 @@ export function useDesignerOrderDetails(id) {
   });
 }
 
-export function useOperatorOrders() {
+export function useOperatorOrders(status) {
   return useQuery({
-    queryKey: ["operator-orders"],
-    queryFn: WebsiteService.getOperatorOrders,
+    queryKey: ["operator-orders", status],
+    queryFn: () => WebsiteService.getOperatorOrders(status),
   });
 }
 
@@ -86,16 +86,16 @@ export function useRejectDesignerOrder() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (id) =>
-      WebsiteService.rejectDesignerOrder(id),
+    mutationFn: ({ id, reason }) =>
+      WebsiteService.rejectDesignerOrder(id, reason),
 
-    onSuccess: (_, id) => {
+    onSuccess: (_, variables) => {
       queryClient.invalidateQueries({
-        queryKey: ["designer-orders"],
+        queryKey: ["designer-order", variables.id],
       });
 
       queryClient.invalidateQueries({
-        queryKey: ["designer-order", id],
+        queryKey: ["designer-orders"],
       });
     },
   });
@@ -204,6 +204,46 @@ export function useDeleteAdminLibraryItem() {
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: ["admin-library"],
+      });
+    },
+  });
+}
+export function useUploadDesignerOrderDesign() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, file }) =>
+      WebsiteService.uploadDesignerOrderDesign(id, file),
+
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({
+        queryKey: ["designer-order", variables.id],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: ["designer-orders"],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: ["operator-orders"],
+      });
+    },
+  });
+}
+
+export function useRefundWarranty() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id) => WebsiteService.refundWarranty(id),
+
+    onSuccess: (_, id) => {
+      queryClient.invalidateQueries({
+        queryKey: ["designer-order", id],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: ["designer-orders"],
       });
     },
   });

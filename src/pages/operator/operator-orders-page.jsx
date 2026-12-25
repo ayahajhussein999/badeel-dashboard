@@ -8,139 +8,193 @@ const statusNames = {
   SHIPPED: "تم الشحن",
 };
 
+function getOrders(data) {
+  if (Array.isArray(data)) return data;
+  if (Array.isArray(data?.orders)) return data.orders;
+  if (Array.isArray(data?.data?.orders)) return data.data.orders;
+  if (Array.isArray(data?.data)) return data.data;
+  return [];
+}
+
 function formatDate(value) {
   if (!value) return "—";
 
-  const date = new Date(value);
+  return new Date(value).toLocaleDateString("ar-SY", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
 
-  if (Number.isNaN(date.getTime())) return "—";
+function OrdersSection({
+  title,
+  status,
+  data,
+  isLoading,
+  isError,
+  error,
+  onRetry,
+  onOpen,
+}) {
+  const orders = getOrders(data);
 
-  return date.toLocaleDateString("ar");
+  const filteredOrders = orders.filter(
+    (order) => order.orderStatus === status
+  );
+
+  return (
+    <section className="panel">
+      <div className="panel-heading">
+        <h2>{title}</h2>
+        <span className="count-pill">{filteredOrders.length}</span>
+      </div>
+
+      {isLoading ? (
+        <div className="empty-state">جاري تحميل الطلبات...</div>
+      ) : isError ? (
+        <div className="empty-state">
+          <p>{error?.message || "حدث خطأ أثناء تحميل الطلبات."}</p>
+          <button
+            className="button button-primary"
+            onClick={onRetry}
+          >
+            إعادة المحاولة
+          </button>
+        </div>
+      ) : filteredOrders.length === 0 ? (
+        <div className="empty-state">
+          لا توجد طلبات ضمن هذه المرحلة حالياً.
+        </div>
+      ) : (
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>رقم الطلب</th>
+                <th>اسم القطعة</th>
+                <th>العميل</th>
+                <th>المادة</th>
+                <th>تاريخ الطلب</th>
+                <th>الحالة</th>
+                <th>التفاصيل</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {filteredOrders.map((order) => (
+                <tr key={order.id}>
+                  <td>#{order.id}</td>
+                  <td>{order.partName || "—"}</td>
+                  <td>{order.user?.name || "—"}</td>
+                  <td>{order.material?.name || "—"}</td>
+                  <td>{formatDate(order.createdAt)}</td>
+                  <td>
+                    <span
+                      className={`badge status-${status.toLowerCase()}`}
+                    >
+                      {statusNames[status]}
+                    </span>
+                  </td>
+                  <td>
+                    <button
+                      className="button button-primary"
+                      onClick={() => onOpen(order.id)}
+                    >
+                      عرض التفاصيل
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  );
 }
 
 export default function OperatorOrdersPage() {
   const navigate = useNavigate();
 
-  const {
-    data,
-    isLoading,
-    isError,
-    error,
-    refetch,
-    isFetching,
-  } = useOperatorOrders();
+  const approved = useOperatorOrders("APPROVED");
+  const printing = useOperatorOrders("PRINTING");
+  const readyToShip = useOperatorOrders("READY_TO_SHIP");
+  const shipped = useOperatorOrders("SHIPPED");
 
-  const orders = Array.isArray(data)
-    ? data
-    : data?.orders || data?.data?.orders || data?.data || [];
+  const isFetching =
+    approved.isFetching ||
+    printing.isFetching ||
+    readyToShip.isFetching ||
+    shipped.isFetching;
+
+  function refreshOrders() {
+    approved.refetch();
+    printing.refetch();
+    readyToShip.refetch();
+    shipped.refetch();
+  }
 
   return (
-    <>
+    <section className="operator-page">
       <div className="page-header">
         <div>
-          <p className="eyebrow">إدارة الإنتاج</p>
-          <h2>طلبات الطباعة والتجهيز</h2>
+          <span className="eyebrow">لوحة المشغّل</span>
+          <h1>طلبات الطباعة</h1>
           <p className="page-description">
-            متابعة طلبات الطباعة وإدارة التجهيز والشحن.
+            متابعة مراحل الإنتاج والطباعة والشحن والتسليم.
           </p>
-        </div>
-
-        <button
+        </div><button
           className="button button-primary"
-          onClick={() => refetch()}
+          onClick={refreshOrders}
           disabled={isFetching}
         >
-          {isFetching ? "جارٍ التحديث..." : "تحديث الطلبات"}
+          {isFetching ? "جاري التحديث..." : "تحديث الطلبات"}
         </button>
       </div>
 
-      <section className="panel">
-        <div className="panel-heading">
-          <h3>قائمة طلبات الطباعة</h3>
-          <span className="count-pill">{orders.length}</span>
-        </div>
+      <OrdersSection
+        title="بانتظار الطباعة"
+        status="APPROVED"
+        data={approved.data}
+        isLoading={approved.isLoading}
+        isError={approved.isError}
+        error={approved.error}
+        onRetry={approved.refetch}
+        onOpen={(id) => navigate(`/operator/orders/${id}`)}
+      />
 
-        {isLoading ? (
-          <div className="empty-state">جارٍ تحميل الطلبات...</div>
-        ) : isError ? (
-          <div className="empty-state">
-            <p>
-              {error?.response?.data?.message ||
-                error?.message ||
-                "تعذر تحميل الطلبات."}
-            </p>
+      <OrdersSection
+        title="قيد الطباعة"
+        status="PRINTING"
+        data={printing.data}
+        isLoading={printing.isLoading}
+        isError={printing.isError}
+        error={printing.error}
+        onRetry={printing.refetch}
+        onOpen={(id) => navigate(`/operator/orders/${id}`)}
+      />
 
-            <button
-              className="button button-primary"
-              onClick={() => refetch()}
-            >
-              إعادة المحاولة
-            </button>
-          </div>
-        ) : orders.length === 0 ? (
-          <div className="empty-state">
-            <h3>لا توجد طلبات حالياً</h3>
-            <p>ستظهر طلبات الطباعة هنا عند إسنادها للمشغّل.</p>
-          </div>
-        ) : (
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>رقم الطلب</th>
-                  <th>اسم القطعة</th>
-                  <th>الحالة</th>
-                  <th>تاريخ الطلب</th>
-                  <th>الإجراءات</th>
-                </tr>
-              </thead>
+      <OrdersSection
+        title="جاهز للشحن"
+        status="READY_TO_SHIP"
+        data={readyToShip.data}
+        isLoading={readyToShip.isLoading}
+        isError={readyToShip.isError}
+        error={readyToShip.error}
+        onRetry={readyToShip.refetch}
+        onOpen={(id) => navigate(`/operator/orders/${id}`)}
+      />
 
-              <tbody>
-                {orders.map((order, index) => {
-                  const orderId = order.id || order._id;
-                  const status = order.orderStatus || order.status;
-
-                  return (
-                    <tr key={orderId || index} className="font" >
-                      <td>{orderId || "—"}</td>
-
-                      <td>
-                        {order.partName ||
-                          order.productName ||
-                          order.name ||
-                          order.title ||
-                          "—"}
-                      </td>
-
-                      <td>
-                        <span className="badge">
-                          {statusNames[status] || status || "—"}
-                        </span>
-                      </td>
-
-                      <td>
-                        {formatDate(order.createdAt || order.created_at)}
-                      </td>
-
-                      <td>
-                        <button
-                          className="button button-primary"
-                          onClick={() =>
-                            navigate(`/operator/orders/${orderId}`)
-                          }
-                          disabled={!orderId}
-                        >
-                          التفاصيل
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
-    </>
+      <OrdersSection
+        title="تم الشحن"
+        status="SHIPPED"
+        data={shipped.data}
+        isLoading={shipped.isLoading}
+        isError={shipped.isError}
+        error={shipped.error}
+        onRetry={shipped.refetch}
+        onOpen={(id) => navigate(`/operator/orders/${id}`)}
+      />
+    </section>
   );
 }
