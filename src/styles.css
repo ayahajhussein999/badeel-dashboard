@@ -6,6 +6,7 @@
   font-family: "Cairo", sans-serif;
   color: #0B2D4B;
   background: #F4F6F9;
+  direction: rtl;
 }
 
 html,
@@ -607,7 +608,7 @@ td {
     grid-column: auto;
   }
 }
-
+.mr{margin: 10px;}
 
 
 .login-page {

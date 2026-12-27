@@ -19,7 +19,7 @@ function getOrders(data) {
 function formatDate(value) {
   if (!value) return "—";
 
-  return new Date(value).toLocaleDateString("ar-SY", {
+  return new Date(value).toLocaleDateString("en-GB", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -135,6 +135,7 @@ export default function OperatorOrdersPage() {
   }
 
   return (
+    <div dir="rtl">
     <section className="operator-page">
       <div className="page-header">
         <div>
@@ -196,5 +197,6 @@ export default function OperatorOrdersPage() {
         onOpen={(id) => navigate(`/operator/orders/${id}`)}
       />
     </section>
+    </div>
   );
 }

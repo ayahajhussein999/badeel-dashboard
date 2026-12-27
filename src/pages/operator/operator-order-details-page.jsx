@@ -35,7 +35,7 @@ const statusNames = {
 function formatDate(value) {
   if (!value) return "—";
 
-  return new Date(value).toLocaleString("ar-SY", {
+  return new Date(value).toLocaleString("en-GB", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -389,7 +389,7 @@ export default function OperatorOrderDetailsPage() {
               </select>
             </div>
 
-            <div className="form-group">
+            <div className="form-group mr">
               <label>الأبعاد المقاسة</label>
               <input
                 type="text"
