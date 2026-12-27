@@ -84,7 +84,7 @@ requestOrderInfo: async (id, message) => {
   return data;
 },
 rejectDesignerOrder: async (id, reason) => {
-  const response = await AxiosInstance.patch(
+  const response = await axiosInstance.patch(
     `/designer/orders/${id}/reject`,
     { reason }
   );

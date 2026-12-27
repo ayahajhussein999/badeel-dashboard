@@ -133,7 +133,7 @@ export default function DesignerOrderDetailsPage() {
 
   return (
     <section className="designer-details-page">
-      {/* Header */}
+     
       <div className="designer-page-header">
         <div>
           <div className="designer-breadcrumb">
@@ -159,7 +159,7 @@ export default function DesignerOrderDetailsPage() {
         </button>
       </div>
 
-      {/* Rejected alert */}
+     
       {isRejected && (
         <div className="designer-state-banner rejected-banner">
           <div className="designer-banner-icon">
@@ -173,7 +173,7 @@ export default function DesignerOrderDetailsPage() {
         </div>
       )}
 
-      {/* Summary */}
+      
       <div className="designer-order-summary">
         <div className="designer-summary-item">
           <Package size={23} />
@@ -212,9 +212,9 @@ export default function DesignerOrderDetailsPage() {
         </div>
       </div>
 
-      {/* Main details */}
+      
       <div className="designer-main-grid">
-        {/* Images */}
+       
         <div className="designer-card designer-images-card">
           <h3>
             <Images size={21} />
@@ -259,7 +259,7 @@ export default function DesignerOrderDetailsPage() {
           )}
         </div>
 
-        {/* Order information */}
+      
         <div className="designer-card designer-order-info-card">
           <h3>
             <FileText size={21} />
@@ -316,7 +316,7 @@ export default function DesignerOrderDetailsPage() {
         </div>
       </div>
 
-      {/* Design file */}
+     
       {latestDesign && (
         <div className="designer-file-banner">
           <div>
@@ -337,7 +337,7 @@ export default function DesignerOrderDetailsPage() {
         </div>
       )}
 
-      {/* IN REVIEW */}
+     
       {isInReview && (
         <div className="designer-action-banner review-banner">
           <div className="designer-action-description">
@@ -450,7 +450,6 @@ export default function DesignerOrderDetailsPage() {
         </div>
       )}
 
-      {/* NEEDS INFO */}
       {isNeedsInfo && (
         <div className="designer-action-banner needs-info-banner">
           <div className="designer-action-description">
@@ -465,7 +464,7 @@ export default function DesignerOrderDetailsPage() {
         </div>
       )}
 
-      {/* WARRANTY */}
+      
       {isWarranty && (
         <div className="designer-action-banner warranty-banner">
           <div className="warranty-heading">
@@ -535,7 +534,7 @@ export default function DesignerOrderDetailsPage() {
         </div>
       )}
 
-      {/* Image preview */}
+      
       {selectedImage && (
         <div
           className="designer-image-overlay"
